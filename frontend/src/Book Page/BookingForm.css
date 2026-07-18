@@ -1,0 +1,135 @@
+* {
+  box-sizing: border-box;
+  font-family: "Inter", "Poppins", 'Times New Roman', sans-serif;
+}
+
+body {
+  background: #f6f4ef;
+  margin: 0;
+}
+
+/* Page */
+.booking-page {
+  margin: 40px auto;
+  max-width: 820px;
+}
+
+
+/* Title */
+.booking-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0037ff;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Form Card */
+.booking-form {
+  background: #fff;
+  padding: 28px 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Sections */
+.form-section {
+  margin-bottom: 18px;
+}
+
+.booking-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #b27b92;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Inputs */
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  border: 1px solid #dcdfe6;
+  background: #fff;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  outline: none;
+  border-color: #6b8cff;
+  box-shadow: 0 0 0 2px rgba(107, 140, 255, 0.15);
+}
+
+/* Grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Textarea */
+.booking-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* Duration */
+.duration-text {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: #8a94b8;
+}
+
+/* Summary */
+.package-summary {
+  margin-top: 20px;
+  background: #f4f6ff;
+  border: 1px solid #e2e6ff;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.package-summary p {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+/* Button */
+.submit-btn {
+  margin-top: 22px;
+  width: 100%;
+  padding: 14px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #111;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-title {
+    font-size: 1.8rem;
+  }
+}

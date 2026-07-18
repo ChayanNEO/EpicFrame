@@ -1,0 +1,300 @@
+### Register an organizer
+POST http://localhost:8000/api/users
+Content-Type: application/json
+
+{
+  "name": "Kaif",
+  "email": "kaif.organizer@example.com",
+  "password": "123456",
+  "role": "organizer"
+}
+
+### Register an attendee
+POST http://localhost:8000/api/users
+Content-Type: application/json
+
+{
+  "name": "Alex",
+  "email": "alex.attendee@example.com",
+  "password": "123456",
+  "role": "attendee"
+}
+
+### Login (copy the returned token into the requests below)
+POST http://localhost:8000/api/users/login
+Content-Type: application/json
+
+{
+  "email": "kaif.organizer@example.com",
+  "password": "123456"
+}
+
+### Create an event (organizer token required)
+POST http://localhost:8000/api/events
+Content-Type: application/json
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+{
+  "title": "Kaif's Birthday Bash",
+  "description": "A gold package birthday celebration",
+  "category": "Birthday",
+  "packageType": "gold",
+  "status": "published",
+  "startDate": "2026-08-15T18:00:00.000Z",
+  "expectedGuests": 40,
+  "budget": 25000
+}
+
+### List published events (public, no token needed)
+GET http://localhost:8000/api/events
+
+### List my own events (organizer token required)
+GET http://localhost:8000/api/events?mine=true
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+### Attempt to create an event as an attendee -> should 403
+POST http://localhost:8000/api/events
+Content-Type: application/json
+Authorization: Bearer PASTE_ATTENDEE_TOKEN_HERE
+
+{
+  "title": "Should be forbidden",
+  "category": "Birthday",
+  "startDate": "2026-08-15T18:00:00.000Z"
+}
+
+### Create a venue (organizer/admin token required)
+POST http://localhost:8000/api/venues
+Content-Type: application/json
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+{
+  "name": "Lakeview Banquet Hall",
+  "address": "12 Lake Road, Kolkata",
+  "capacity": 150,
+  "amenities": ["parking", "stage", "AC"],
+  "pricePerDay": 20000
+}
+
+### List the venue catalog (public, no token needed)
+GET http://localhost:8000/api/venues
+
+### Assign the venue to an event -> succeeds the first time
+PUT http://localhost:8000/api/events/PASTE_EVENT_ID_HERE/venue
+Content-Type: application/json
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+{
+  "venueId": "PASTE_VENUE_ID_HERE"
+}
+
+### Assign the same venue to a second event with an overlapping date -> should 409
+PUT http://localhost:8000/api/events/PASTE_OTHER_EVENT_ID_HERE/venue
+Content-Type: application/json
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+{
+  "venueId": "PASTE_VENUE_ID_HERE"
+}
+
+### Add a resource to an event (owning organizer or admin only)
+POST http://localhost:8000/api/resources
+Content-Type: application/json
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+{
+  "event": "PASTE_EVENT_ID_HERE",
+  "name": "Round tables",
+  "type": "equipment",
+  "quantity": 15,
+  "cost": 4500
+}
+
+### List resources for an event
+GET http://localhost:8000/api/resources?event=PASTE_EVENT_ID_HERE
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+### Create an agenda item (owning organizer or admin only)
+POST http://localhost:8000/api/agenda
+Content-Type: application/json
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+{
+  "event": "PASTE_EVENT_ID_HERE",
+  "title": "Welcome & Registration",
+  "startTime": "2026-08-15T10:00:00.000Z",
+  "endTime": "2026-08-15T10:30:00.000Z",
+  "speaker": "Kaif",
+  "room": "Main Hall"
+}
+
+### Create a second agenda item in the same room with an overlapping time -> should 409
+POST http://localhost:8000/api/agenda
+Content-Type: application/json
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+{
+  "event": "PASTE_EVENT_ID_HERE",
+  "title": "Keynote",
+  "startTime": "2026-08-15T10:15:00.000Z",
+  "endTime": "2026-08-15T11:00:00.000Z",
+  "speaker": "Kaif",
+  "room": "Main Hall"
+}
+
+### List the agenda for a published event (public, no token needed)
+GET http://localhost:8000/api/agenda?event=PASTE_EVENT_ID_HERE
+
+### Register for a published event (any authenticated user)
+POST http://localhost:8000/api/registrations
+Content-Type: application/json
+Authorization: Bearer PASTE_ATTENDEE_TOKEN_HERE
+
+{
+  "event": "PASTE_EVENT_ID_HERE",
+  "guestsCount": 2
+}
+
+### Register again for the same event -> should 409 (duplicate)
+POST http://localhost:8000/api/registrations
+Content-Type: application/json
+Authorization: Bearer PASTE_ATTENDEE_TOKEN_HERE
+
+{
+  "event": "PASTE_EVENT_ID_HERE",
+  "guestsCount": 1
+}
+
+### List my own registrations
+GET http://localhost:8000/api/registrations?mine=true
+Authorization: Bearer PASTE_ATTENDEE_TOKEN_HERE
+
+### Organizer views the full roster for their event
+GET http://localhost:8000/api/registrations?event=PASTE_EVENT_ID_HERE
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+### Attendee cancels their own registration
+PUT http://localhost:8000/api/registrations/PASTE_REGISTRATION_ID_HERE
+Content-Type: application/json
+Authorization: Bearer PASTE_ATTENDEE_TOKEN_HERE
+
+{
+  "status": "cancelled"
+}
+
+### Organizer marks a registration as checked-in and paid
+PUT http://localhost:8000/api/registrations/PASTE_REGISTRATION_ID_HERE
+Content-Type: application/json
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+{
+  "status": "checked-in",
+  "paymentStatus": "paid"
+}
+
+### Register a sponsor account
+POST http://localhost:8000/api/users
+Content-Type: application/json
+
+{
+  "name": "Priya",
+  "email": "priya.sponsor@example.com",
+  "password": "123456",
+  "role": "sponsor"
+}
+
+### Apply to sponsor a published event
+POST http://localhost:8000/api/sponsors
+Content-Type: application/json
+Authorization: Bearer PASTE_SPONSOR_TOKEN_HERE
+
+{
+  "event": "PASTE_EVENT_ID_HERE",
+  "companyName": "Acme Corp",
+  "tier": "gold"
+}
+
+### Apply again for the same event -> should 409 (duplicate)
+POST http://localhost:8000/api/sponsors
+Content-Type: application/json
+Authorization: Bearer PASTE_SPONSOR_TOKEN_HERE
+
+{
+  "event": "PASTE_EVENT_ID_HERE",
+  "companyName": "Acme Corp",
+  "tier": "gold"
+}
+
+### List my own sponsorship applications
+GET http://localhost:8000/api/sponsors?mine=true
+Authorization: Bearer PASTE_SPONSOR_TOKEN_HERE
+
+### Public visitor sees only approved sponsors of a published event
+GET http://localhost:8000/api/sponsors?event=PASTE_EVENT_ID_HERE
+
+### Organizer sees every application (any status) for their event
+GET http://localhost:8000/api/sponsors?event=PASTE_EVENT_ID_HERE
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+### Organizer approves the application and assigns a booth
+PUT http://localhost:8000/api/sponsors/PASTE_SPONSOR_ID_HERE
+Content-Type: application/json
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+{
+  "status": "approved",
+  "boothNumber": "A12"
+}
+
+### Sponsor tries to withdraw an already-approved application -> should 403
+DELETE http://localhost:8000/api/sponsors/PASTE_SPONSOR_ID_HERE
+Authorization: Bearer PASTE_SPONSOR_TOKEN_HERE
+
+### Organizer posts an announcement to all stakeholders of their event
+POST http://localhost:8000/api/announcements
+Content-Type: application/json
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+{
+  "event": "PASTE_EVENT_ID_HERE",
+  "title": "Parking update",
+  "body": "Overflow parking is available at Lot B.",
+  "audience": "all"
+}
+
+### An active attendee of the event sees it
+GET http://localhost:8000/api/announcements?event=PASTE_EVENT_ID_HERE
+Authorization: Bearer PASTE_ATTENDEE_TOKEN_HERE
+
+### A user with no relationship to the event -> should 403 (not public)
+GET http://localhost:8000/api/announcements?event=PASTE_EVENT_ID_HERE
+Authorization: Bearer PASTE_UNRELATED_TOKEN_HERE
+
+### Attendee sends the organizer a message
+POST http://localhost:8000/api/messages
+Content-Type: application/json
+Authorization: Bearer PASTE_ATTENDEE_TOKEN_HERE
+
+{
+  "recipient": "PASTE_ORGANIZER_USER_ID_HERE",
+  "event": "PASTE_EVENT_ID_HERE",
+  "body": "Is early check-in available?"
+}
+
+### Organizer views their inbox (shows the attendee's message, unread)
+GET http://localhost:8000/api/messages/inbox
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+### Organizer opens the thread with the attendee (marks it read) and replies
+GET http://localhost:8000/api/messages/thread?with=PASTE_ATTENDEE_USER_ID_HERE
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+###
+POST http://localhost:8000/api/messages
+Content-Type: application/json
+Authorization: Bearer PASTE_ORGANIZER_TOKEN_HERE
+
+{
+  "recipient": "PASTE_ATTENDEE_USER_ID_HERE",
+  "body": "Yes, from 2pm onward!"
+}

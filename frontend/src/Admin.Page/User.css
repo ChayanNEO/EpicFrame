@@ -1,0 +1,58 @@
+.user-form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff6f0;
+  height: 100vh;
+}
+
+.user-form {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 8px;
+  border: 2px solid #ff0000;
+  width: 400px;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+.user-form h3 {
+  margin-bottom: 10px;
+}
+
+.user-form hr {
+  margin-bottom: 15px;
+}
+
+.user-form label {
+  font-weight: bold;
+  margin-top: 10px;
+  display: block;
+}
+
+.user-form .required {
+  color: red;
+}
+
+.user-form input[type="text"],
+.user-form input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.submit-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  float: right;
+}
+
+.submit-btn:hover {
+  background-color: #0056b3;
+}

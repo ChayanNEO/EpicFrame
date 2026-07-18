@@ -1,0 +1,108 @@
+.birthday-container {
+  padding: 20px;
+  background-color: #fff7ea;
+  font-family: Arial, sans-serif;
+}
+
+.page-title {
+  text-align: center;
+  color: #ff6600;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.package-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.package-card {
+  display: flex;
+  background: hsl(0, 0%, 100%);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.package-img {
+  width: 250px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.package-info {
+  flex: 1;
+  padding: 15px;
+}
+
+.package-info h3 {
+  margin-bottom: 8px;
+  color: #e60073;
+}
+
+.package-info p {
+  margin-bottom: 12px;
+  color: #555;
+}
+
+.package-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nights {
+  background: #ffcc80;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.price-section {
+  text-align: right;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #999;
+  display: block;
+}
+
+.new-price {
+  color: #e60000;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.btn-group {
+  margin-top: 12px;
+}
+
+.btn-group button {
+  padding: 8px 12px;
+  margin-right: 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-download {
+  background: #4caf50;
+  color: white;
+}
+
+.btn-share {
+  background: #2196f3;
+  color: white;
+}
+
+.btn-details {
+  background: #e91e63;
+  color: white;
+}
